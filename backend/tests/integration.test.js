@@ -537,6 +537,16 @@ describe('TaskPrio AI Backend Integration & Classroom Groups', () => {
     assert.equal(postEmptyOv.data.counts.groups, 0);
     assert.equal(postEmptyOv.data.counts.tasks, 0);
 
+    // Simulating a server restart after empty reset must NOT re-seed demo accounts
+    await seedDemoIfEmpty();
+    const postRestartEmptyOv = await reqJson('/api/admin/overview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${aToken}` },
+      body: JSON.stringify({})
+    });
+    assert.equal(postRestartEmptyOv.status, 200);
+    assert.equal(postRestartEmptyOv.data.counts.users, 0);
+
     const validReset = await reqJson('/api/admin/system/reset', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${aToken}` },

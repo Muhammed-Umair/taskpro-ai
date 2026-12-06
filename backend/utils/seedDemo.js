@@ -73,15 +73,25 @@ async function ensureOwnerAdmin() {
 
 /**
  * Seeds initial demo accounts, two sample Classroom groups, and realistic milestones
- * ONLY when the database has zero non-admin users.
+ * ONLY when the database has zero non-admin users and was not explicitly reset by Owner.
  */
-async function seedDemoIfEmpty() {
+async function seedDemoIfEmpty({ force = false } = {}) {
   try {
     await ensureOwnerAdmin();
     const existingCount = await User.countDocuments({ role: { $ne: 'admin' } });
     if (existingCount > 0) {
       await migrateLegacyGroups();
       return;
+    }
+
+    if (!force) {
+      if (process.env.SEED_DEMO === 'false') {
+        return;
+      }
+      const wasExplicitlyReset = await Activity.exists({ action: 'admin_system_reset' });
+      if (wasExplicitlyReset) {
+        return;
+      }
     }
 
     console.log('Empty database detected. Seeding initial demo cohort & Classroom groups...');

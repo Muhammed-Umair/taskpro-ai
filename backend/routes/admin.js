@@ -430,7 +430,7 @@ router.post('/system/reset', async (req, res) => {
 
     await ensureOwnerAdmin();
     if (mode === 'clean_seed') {
-      await seedDemoIfEmpty();
+      await seedDemoIfEmpty({ force: true });
     }
 
     await Activity.create({
