@@ -41,11 +41,19 @@ router.post('/send-register-otp', async (req, res) => {
     });
 
     const mailRes = await sendRegisterOtpEmail(email, name || 'Workspace User', otpCode);
-    const payload = { message: 'Verification code sent to your email address.' };
-    if (!mailRes?.delivered && process.env.NODE_ENV !== 'production') {
-      payload.devOtp = otpCode;
+    if (!mailRes?.delivered) {
+      if (process.env.NODE_ENV !== 'production') {
+        return res.json({
+          message: 'Verification code generated (local dev fallback).',
+          devOtp: otpCode,
+        });
+      }
+      await EmailOtp.deleteMany({ email });
+      return res.status(503).json({
+        message: 'Email delivery unavailable (free cloud plans block Gmail SMTP ports). Add BREVO_API_KEY / RESEND_API_KEY or set REQUIRE_EMAIL_OTP=false.'
+      });
     }
-    res.json(payload);
+    res.json({ message: 'Verification code sent to your email address.' });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
