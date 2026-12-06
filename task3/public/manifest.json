@@ -1,0 +1,16 @@
+{
+  "name": "TaskPrio",
+  "short_name": "TaskPrio",
+  "description": "AI Powered Task Prioritization",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

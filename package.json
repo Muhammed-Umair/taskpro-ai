@@ -1,0 +1,15 @@
+{
+  "name": "taskpro-ai-root",
+  "version": "1.0.0",
+  "description": "TaskPro AI Workspace",
+  "scripts": {
+    "build": "npm install --prefix backend && npm install --prefix task3 && npm run build --prefix task3",
+    "start": "node backend/server.js",
+    "start-local": "node -e \"require('child_process').spawn('cmd.exe', ['/c', 'start-app.bat'], {stdio: 'inherit'})\"",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd task3 && npm start"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

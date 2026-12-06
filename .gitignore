@@ -1,0 +1,10 @@
+node_modules/
+backend/node_modules/
+backend/.env
+backend/data/
+backend/uploads/
+task3/.env
+task3/node_modules/
+task3/build/
+*.log
+.DS_Store
